@@ -12,7 +12,7 @@
     - Photo: `assets/sanket_bhende.jpeg`
     - Role: Founder & Web Architect
 - **Expert Developers:**
-  - **Shreyansh Dixit:** Expert Full-Stack & AI Developer (`+91 99367103853`, PERN • Python • RAG & LangGraph • PostgreSQL • Docker)
+  - **Shreyansh Dixit:** Expert Full-Stack & AI Developer (`+91 9936710385`, PERN • Python • RAG & LangGraph • PostgreSQL • Docker)
     - Photo: `assets/shreyansh_dixit.jpg`
     - Email: `krishnadixit0808@gmail.com`
     - GitHub: `https://github.com/Shreyansh927`
