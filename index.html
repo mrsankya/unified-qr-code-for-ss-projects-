@@ -290,10 +290,12 @@
     }
   </script>
 
-  <!-- Lucide Icons & QR Code Generator CDN -->
+  <!-- Lucide Icons, QR Code Generator & jsPDF (for Quotation PDF Export) -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -398,6 +400,25 @@
             <i data-lucide="phone-forwarded" class="w-3.5 h-3.5"></i>
           </div>
         </button>
+
+        <!-- Button 3: Shreyansh Dixit (Expert Developer) -->
+        <button onclick="openFounderDrawer('shreyansh')" class="w-full portal-card border-slate-300 dark:border-slate-700 hover:border-emerald-500/50 active:scale-95 text-primary-text font-bold py-3 px-4 rounded-2xl flex items-center justify-between secondary-founder-btn transition-all text-xs">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl overflow-hidden border border-slate-300 dark:border-slate-600 flex-shrink-0 bg-slate-800 shadow-sm">
+              <img src="assets/shreyansh_dixit.jpg" alt="Shreyansh Dixit - Expert Developer" class="w-full h-full object-cover">
+            </div>
+            <div class="text-left">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-extrabold tracking-tight">Contact Shreyansh Dixit</span>
+                <span class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider">Expert Dev</span>
+              </div>
+              <p class="text-[11px] text-secondary-text font-mono">+91 99367103853 • Full-Stack & AI</p>
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full portal-pill flex items-center justify-center text-secondary-text flex-shrink-0">
+            <i data-lucide="phone-forwarded" class="w-3.5 h-3.5"></i>
+          </div>
+        </button>
       </div>
 
     </header>
@@ -408,7 +429,7 @@
       <!-- 1. Detailed Founder Profiles & Connect Hub -->
       <div class="space-y-3">
         <div class="flex items-center justify-between text-xs px-1">
-          <span class="font-bold text-secondary-text uppercase tracking-wider text-[10px]">Founders & Leadership</span>
+          <span class="font-bold text-secondary-text uppercase tracking-wider text-[10px]">Founders & Expert Team</span>
           <span class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Verified Direct</span>
         </div>
 
@@ -523,8 +544,89 @@
           </div>
         </div>
 
+        <!-- EXPERT DEVELOPER: SHREYANSH DIXIT -->
+        <div class="portal-card p-4 rounded-3xl space-y-3 border-emerald-500/25">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-emerald-500/40 shadow-md flex-shrink-0 bg-slate-800">
+                <img src="assets/shreyansh_dixit.jpg" alt="Shreyansh Dixit - Expert Full-Stack & AI Developer" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <h3 class="font-extrabold text-sm text-primary-text">Shreyansh Dixit</h3>
+                  <span class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold px-1.5 py-0.5 rounded">Expert Dev</span>
+                </div>
+                <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Expert Full-Stack & AI Developer</p>
+                <p class="text-[10px] text-secondary-text">PERN • Python • RAG & LangGraph • Docker</p>
+              </div>
+            </div>
+            <a href="tel:+9199367103853" class="w-8 h-8 rounded-full bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors" title="Call Shreyansh">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Quick Action Buttons for Shreyansh -->
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <a href="https://wa.me/9199367103853?text=Hi%20Shreyansh,%20I%20visited%20SAS%20Projects%20and%20Tech%20Solutions%20portal%20and%20would%20like%20to%20discuss%20a%20project" target="_blank"
+               class="portal-pill py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-2 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="tel:+9199367103853"
+               class="portal-pill py-2.5 px-3 rounded-xl font-bold flex items-center justify-center gap-2 border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>Call Direct</span>
+            </a>
+          </div>
+
+          <!-- 1-Tap Save Shreyansh's Contact to Phone -->
+          <button onclick="downloadFounderVCard('shreyansh')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 text-xs transition-all shadow-md shadow-emerald-500/20">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Save Shreyansh's Contact (.vcf)</span>
+          </button>
+
+          <!-- Shreyansh's Social & Portfolio Links Row -->
+          <div class="grid grid-cols-4 gap-1.5 pt-1 text-[11px]">
+            <a href="mailto:krishnadixit0808@gmail.com" class="portal-pill p-2 rounded-xl text-center font-medium flex flex-col items-center justify-center gap-1 hover:border-blue-400" title="Email Shreyansh">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-500"></i>
+              <span class="text-[9px] truncate">Email</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shreyanshdixit0808/" target="_blank" class="portal-pill p-2 rounded-xl text-center font-medium flex flex-col items-center justify-center gap-1 hover:border-blue-400" title="LinkedIn">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span class="text-[9px] truncate">LinkedIn</span>
+            </a>
+            <a href="https://github.com/Shreyansh927" target="_blank" class="portal-pill p-2 rounded-xl text-center font-medium flex flex-col items-center justify-center gap-1 hover:border-slate-400" title="GitHub">
+              <i data-lucide="github" class="w-3.5 h-3.5 text-primary-text"></i>
+              <span class="text-[9px] truncate">GitHub</span>
+            </a>
+            <a href="https://shreyansh-portfolio-sw0a.onrender.com/" target="_blank" class="portal-pill p-2 rounded-xl text-center font-bold flex flex-col items-center justify-center gap-1 border-emerald-400/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10" title="Portfolio">
+              <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+              <span class="text-[9px] truncate">Portfolio</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Quick Payment / UPI Pill -->
-        <div class="pt-1">
+        <div class="pt-1 space-y-2.5">
+          <!-- Instant Quotation Builder CTA Card -->
+          <button onclick="openQuotationModal()" class="w-full quote-cta-card p-3.5 rounded-2xl text-left flex items-center justify-between gap-3 transition-all active:scale-95 group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-500/25">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-extrabold text-xs text-primary-text">Instant Quotation Builder</span>
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">PDF Export</span>
+                </div>
+                <p class="text-[11px] text-secondary-text mt-0.5 truncate">Pick package & add-ons • Download official PDF quote</p>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 group-hover:translate-x-0.5 transition-transform">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </button>
+
           <button onclick="openPaymentDrawer()" class="w-full portal-pill p-3 rounded-2xl text-center text-xs font-semibold flex items-center justify-between transition-colors text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10">
             <div class="flex items-center gap-2">
               <i data-lucide="wallet" class="w-4 h-4"></i>
@@ -587,8 +689,14 @@
         <span class="text-xl">🚀</span>
         <h3 class="font-bold text-sm text-primary-text">Have a Project in Mind?</h3>
         <p class="text-xs text-secondary-text max-w-xs mx-auto">
-          Partner with SAS Projects & Tech Solutions to build your next-generation 3D website or custom smart QR ecosystem.
+          Build your own custom quotation with transparent pricing & download an instant PDF proposal, or chat directly with our founders.
         </p>
+        <div class="pt-1">
+          <button onclick="openQuotationModal()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Create Custom Quotation & Download PDF</span>
+          </button>
+        </div>
         <div class="flex gap-2 justify-center pt-1">
           <a href="https://wa.me/919579453006?text=Hi%20Sakshi,%20we%20have%20a%20project%20requirement%20for%20SAS%20Projects%20and%20Tech%20Solutions" target="_blank" 
              class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-1.5">
@@ -1011,6 +1119,226 @@
     </div>
   </div>
 
+  <!-- ========================================================
+       MODAL 7: INTERACTIVE QUOTATION BUILDER & PDF GENERATOR
+       ======================================================== -->
+  <div id="quotation-modal" class="sheet-overlay fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden-sheet" role="dialog" aria-modal="true" aria-labelledby="quotation-modal-title">
+    <div class="sheet-content sheet-container w-full max-w-4xl max-h-[94vh] sm:rounded-3xl rounded-t-3xl flex flex-col shadow-2xl overflow-hidden border">
+      
+      <!-- Sticky Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="quotation-modal-title" class="font-extrabold text-base sm:text-lg font-heading text-primary-text tracking-tight">
+              Engineering & Service Proposal
+            </h3>
+            <span class="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
+              Self-Serve Quote
+            </span>
+          </div>
+          <p class="text-[11px] text-secondary-text mt-0.5">
+            SAS Projects & Tech Solutions • Full Stack, 3D Web, Smart QR & AI Systems
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button onclick="resetQuotationBuilder()" class="px-2.5 py-1.5 rounded-xl portal-pill text-[11px] font-bold flex items-center gap-1 hover:text-rose-500 transition-colors" title="Reset Quotation">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+          <button onclick="closeQuotationModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-secondary-text hover:text-primary-text transition-colors" aria-label="Close Quotation Builder">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Builder Body -->
+      <div id="quotation-scroll-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+        
+        <!-- SECTION 1: CORE PACKAGES (BASIC / STANDARD / PREMIUM) -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center">1</span>
+                <span>Base Project Tier</span>
+                <span class="text-[10px] font-normal normal-case text-secondary-text">(Optional — tap to select/deselect)</span>
+              </h4>
+              <p class="text-[11px] text-secondary-text mt-0.5">Pick a complete base package, or deselect to build 100% à la carte using the checkboxes below</p>
+            </div>
+            <span id="quote-id-badge" class="text-[10px] font-mono portal-pill px-2 py-1 rounded-lg font-semibold">SAS-2026-Q-...</span>
+          </div>
+
+          <div id="quote-tiers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Populated by quotation.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 2: CATEGORIZED CHECKBOX SERVICE & FEATURE BUILDER -->
+        <section class="space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black flex items-center justify-center">2</span>
+                <span>Services & Feature Checklist</span>
+                <span class="text-[10px] font-normal normal-case text-secondary-text">(One-Time À La Carte)</span>
+              </h4>
+              <p class="text-[11px] text-secondary-text mt-0.5">Tick every page, backend module, AI workflow, Smart QR or engineering deliverable you need</p>
+            </div>
+            <span id="quote-selected-services-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              0 services checked
+            </span>
+          </div>
+
+          <div id="quote-services-categories" class="space-y-3">
+            <!-- Categorized checkbox groups populated by quotation.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 3: MONTHLY MAINTENANCE & THIRD-PARTY INFRASTRUCTURE -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Monthly Maintenance -->
+          <div class="quote-panel p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center">3</span>
+                <span>Monthly Maintenance</span>
+              </h4>
+              <span class="text-[10px] text-secondary-text font-semibold">Optional</span>
+            </div>
+            <div id="quote-maintenance-list" class="space-y-2">
+              <!-- Populated by quotation.js -->
+            </div>
+          </div>
+
+          <!-- Third-Party Infrastructure -->
+          <div class="quote-panel p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center">4</span>
+                <span>Third-Party Infrastructure</span>
+              </h4>
+              <span class="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider">Billed at Actuals</span>
+            </div>
+            <div id="quote-hosting-list" class="space-y-2">
+              <!-- Populated by quotation.js -->
+            </div>
+            <!-- Domain & External APIs Checkboxes -->
+            <div id="quote-infra-checks-container" class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <!-- Populated by quotation.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: CUSTOM LINE ITEMS (CLIENT SPECIAL REQUIREMENTS) -->
+        <section class="quote-panel p-3.5 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-teal-600 text-white text-[10px] font-black flex items-center justify-center">5</span>
+                <span>Custom Requirements / Extra Items</span>
+              </h4>
+              <p class="text-[11px] text-secondary-text mt-0.5">Add any specific features, integrations or custom deliverables to include in your PDF</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="custom-item-name" placeholder="e.g., WhatsApp Bot Integration, Custom ERP Module..." class="quote-input flex-1 text-xs rounded-xl px-3 py-2.5">
+            <div class="flex gap-2">
+              <div class="relative w-32 sm:w-36">
+                <span class="absolute left-3 top-2.5 text-xs text-secondary-text font-bold">₹</span>
+                <input type="number" id="custom-item-price" min="0" step="100" placeholder="Budget (opt)" class="quote-input w-full text-xs rounded-xl pl-7 pr-2.5 py-2.5">
+              </div>
+              <button type="button" onclick="addCustomQuoteItem()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1 transition-all flex-shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="custom-items-list" class="space-y-1.5">
+            <!-- Dynamic custom items -->
+          </div>
+        </section>
+
+        <!-- SECTION 5: CLIENT DETAILS FOR PDF QUOTATION -->
+        <section class="quote-panel p-3.5 rounded-2xl space-y-3">
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-primary-text flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-md bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center">6</span>
+              <span>Your Details (Printed on PDF Quotation)</span>
+            </h4>
+            <p class="text-[11px] text-secondary-text mt-0.5">Enter your name and project details to personalize the downloadable proposal</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="quote-client-name" class="block text-[10px] font-bold text-secondary-text uppercase tracking-wider mb-1">Client / Your Name *</label>
+              <input type="text" id="quote-client-name" placeholder="e.g., Rahul Sharma" class="quote-input w-full text-xs rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label for="quote-client-company" class="block text-[10px] font-bold text-secondary-text uppercase tracking-wider mb-1">Company / Business / College</label>
+              <input type="text" id="quote-client-company" placeholder="e.g., Apex Cafe / SSBT College" class="quote-input w-full text-xs rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label for="quote-client-phone" class="block text-[10px] font-bold text-secondary-text uppercase tracking-wider mb-1">Phone / WhatsApp</label>
+              <input type="tel" id="quote-client-phone" placeholder="e.g., +91 98XXXXXXXX" class="quote-input w-full text-xs rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label for="quote-client-email" class="block text-[10px] font-bold text-secondary-text uppercase tracking-wider mb-1">Email Address</label>
+              <input type="email" id="quote-client-email" placeholder="e.g., client@domain.com" class="quote-input w-full text-xs rounded-xl px-3 py-2">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="quote-project-title" class="block text-[10px] font-bold text-secondary-text uppercase tracking-wider mb-1">Project Title / Brief Scope Notes</label>
+              <textarea id="quote-project-title" rows="2" placeholder="e.g., E-commerce website with admin dashboard & UPI checkout..." class="quote-input w-full text-xs rounded-xl px-3 py-2 resize-none"></textarea>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sticky Summary & Export Footer -->
+      <div class="quote-footer-bar px-4 sm:px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex-shrink-0 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-secondary-text">Estimated One-Time Total</p>
+              <span id="quote-selected-count" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400">
+                1 item selected
+              </span>
+            </div>
+            <p id="quote-total-onetime" class="text-base sm:text-lg font-extrabold font-heading text-primary-text">₹8,000 – ₹15,000</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-right">
+            <div id="quote-monthly-wrap" class="hidden px-2.5 py-1 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+              <p class="text-[9px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Monthly</p>
+              <p id="quote-total-monthly" class="text-xs font-extrabold text-primary-text">₹0 / mo</p>
+            </div>
+            <div id="quote-annual-wrap" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <p class="text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Annual Domain</p>
+              <p id="quote-total-annual" class="text-xs font-extrabold text-primary-text">₹600 – ₹1,500 / yr</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl portal-pill">
+              <p class="text-[9px] font-bold uppercase tracking-wider text-secondary-text">Est. Timeline</p>
+              <p id="quote-meta-timeline" class="text-xs font-extrabold text-primary-text">10–14 Days</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button onclick="downloadQuotationPDF()" class="flex-1 bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 active:scale-95 text-white font-extrabold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Download Executive Proposal PDF</span>
+          </button>
+          <button onclick="shareQuotationWhatsApp()" class="sm:w-auto bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/35 text-emerald-700 dark:text-emerald-400 active:scale-95 font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Send on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="portal-toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white font-bold px-4 py-2 rounded-full shadow-2xl text-xs flex items-center gap-1.5 transition-all opacity-0 pointer-events-none transform -translate-y-2">
     <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
@@ -1019,6 +1347,7 @@
 
   <!-- Scripts -->
   <script src="portal-data.js"></script>
+  <script src="quotation.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -115,12 +115,21 @@ function renderPortfolio() {
 }
 
 // ---------------------------------------------------------
-// Founder Action Drawer Controller
+// Team Member Lookup & Action Drawer Controller
 // ---------------------------------------------------------
+function getTeamMember(memberId) {
+  const allMembers = [
+    ...(PORTAL_CONFIG.founders || []),
+    ...(PORTAL_CONFIG.experts || [])
+  ];
+  return allMembers.find(m => m.id === memberId) || PORTAL_CONFIG.founders[1];
+}
+
 function openFounderDrawer(founderId) {
   activeFounderForDrawer = founderId;
-  const isSanket = founderId === "sanket";
-  
+  const member = getTeamMember(founderId);
+  const firstName = member.name.split(" ")[0];
+
   const nameEl = document.getElementById("drawer-founder-name");
   const roleEl = document.getElementById("drawer-founder-role");
   const imgEl = document.getElementById("drawer-founder-img");
@@ -132,23 +141,15 @@ function openFounderDrawer(founderId) {
   const copyText = document.getElementById("drawer-copy-text");
 
   if (imgEl) {
-    imgEl.src = isSanket ? "assets/sanket_bhende.jpeg" : "assets/sakshi_patil.jpg";
-    imgEl.alt = isSanket ? "Sanket Bhende" : "Sakshi Patil";
+    imgEl.src = member.image;
+    imgEl.alt = member.name;
   }
 
-  if (isSanket) {
-    nameEl.innerHTML = `Sanket Bhende <span class="bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase ml-1">Founder</span>`;
-    roleEl.innerText = "Founder & Web Architect • SAS Projects & Tech Solutions";
-    phoneDisplayEl.innerText = "+91 98227 25265";
-    whatsappBtn.href = "https://wa.me/919822725265?text=Hi%20Sanket,%20I%20visited%20SAS%20Projects%20and%20Tech%20Solutions%20portal%20and%20would%20like%20to%20discuss%20a%20project";
-    callBtn.href = "tel:+919822725265";
-  } else {
-    nameEl.innerHTML = `Sakshi Patil <span class="bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase ml-1">Co-Founder</span>`;
-    roleEl.innerText = "Co-Founder & Tech Specialist • SAS Projects & Tech Solutions";
-    phoneDisplayEl.innerText = "+91 95794 53006";
-    whatsappBtn.href = "https://wa.me/919579453006?text=Hi%20Sakshi,%20I%20visited%20SAS%20Projects%20and%20Tech%20Solutions%20portal%20and%20would%20like%20to%20discuss%20a%20project";
-    callBtn.href = "tel:+919579453006";
-  }
+  nameEl.innerHTML = `${member.name} <span class="bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-[9px] px-1.5 py-0.5 rounded uppercase ml-1">${member.badge}</span>`;
+  roleEl.innerText = `${member.title} • SAS Projects & Tech Solutions`;
+  phoneDisplayEl.innerText = member.phone;
+  whatsappBtn.href = `https://wa.me/${member.whatsapp}?text=Hi%20${encodeURIComponent(firstName)},%20I%20visited%20SAS%20Projects%20and%20Tech%20Solutions%20portal%20and%20would%20like%20to%20discuss%20a%20project`;
+  callBtn.href = `tel:+91${member.phoneRaw}`;
 
   vcardBtn.onclick = () => downloadFounderVCard(founderId);
   copyBtn.onclick = () => copyFounderPhone(founderId);
@@ -163,14 +164,15 @@ function closeFounderDrawer() {
 }
 
 function copyFounderPhone(founderId) {
-  const number = founderId === "sakshi" ? "9579453006" : "9822725265";
-  const name = founderId === "sakshi" ? "Sakshi's" : "Sanket's";
+  const member = getTeamMember(founderId);
+  const number = member.phoneRaw;
+  const firstName = member.name.split(" ")[0];
   navigator.clipboard.writeText(number).then(() => {
     const copyText = document.getElementById("drawer-copy-text");
     const copyCheck = document.getElementById("drawer-copy-check");
     if (copyText) copyText.innerText = "Number Copied!";
     if (copyCheck) copyCheck.classList.remove("opacity-0");
-    showPortalToast(`${name} number (+91 ${number}) copied!`);
+    showPortalToast(`${firstName}'s number (+91 ${number}) copied!`);
     setTimeout(() => {
       if (copyText) copyText.innerText = "Copy Phone Number";
       if (copyCheck) copyCheck.classList.add("opacity-0");
@@ -179,45 +181,34 @@ function copyFounderPhone(founderId) {
 }
 
 // ---------------------------------------------------------
-// 1-Tap Save Founder Contact to Phone (.vcf vCard Generator)
+// 1-Tap Save Team Member Contact to Phone (.vcf vCard Generator)
 // ---------------------------------------------------------
 function downloadFounderVCard(founderId) {
-  let vcard = "";
-  let filename = "";
+  const member = getTeamMember(founderId);
+  const parts = member.name.split(" ");
+  const firstName = parts[0] || "";
+  const lastName = parts.slice(1).join(" ") || "";
 
-  if (founderId === "sanket") {
-    vcard = 
-`BEGIN:VCARD
-VERSION:3.0
-N:Bhende;Sanket;;;
-FN:Sanket Bhende
-ORG:SAS Projects & Tech Solutions
-TITLE:Founder & Web Architect
-TEL;TYPE=CELL,VOICE;TYPE=pref:+919822725265
-EMAIL;TYPE=INTERNET,PREF:sanketbhende0@gmail.com
-URL:https://sanket-portfolio-211.pages.dev/
-X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/mrsankya/
-X-SOCIALPROFILE;type=instagram:https://www.instagram.com/sankya.ai
-ADR;TYPE=WORK:;;Maharashtra;;;India
-NOTE:Founder at SAS Projects & Tech Solutions. High-Conversion 3D Websites, Smart QR Systems & Modern Tech Solutions.
-END:VCARD`;
-    filename = "Sanket_Bhende_SAS_Projects.vcf";
-  } else {
-    vcard = 
-`BEGIN:VCARD
-VERSION:3.0
-N:Patil;Sakshi;;;
-FN:Sakshi Patil
-ORG:SAS Projects & Tech Solutions
-TITLE:Co-Founder & Tech Specialist
-TEL;TYPE=CELL,VOICE;TYPE=pref:+919579453006
-URL:https://www.linkedin.com/in/sakshipatil-cse
-X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/sakshipatil-cse
-ADR;TYPE=WORK:;;Maharashtra;;;India
-NOTE:Co-Founder at SAS Projects & Tech Solutions. Computer Science Engineering & Software Architecture.
-END:VCARD`;
-    filename = "Sakshi_Patil_SAS_Projects.vcf";
-  }
+  const lines = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    `N:${lastName};${firstName};;;`,
+    `FN:${member.name}`,
+    "ORG:SAS Projects & Tech Solutions",
+    `TITLE:${member.title}`,
+    `TEL;TYPE=CELL,VOICE;TYPE=pref:+91${member.phoneRaw}`
+  ];
+  if (member.email) lines.push(`EMAIL;TYPE=INTERNET,PREF:${member.email}`);
+  if (member.portfolio) lines.push(`URL:${member.portfolio}`);
+  if (member.linkedin) lines.push(`X-SOCIALPROFILE;type=linkedin:${member.linkedin}`);
+  if (member.instagram) lines.push(`X-SOCIALPROFILE;type=instagram:${member.instagram}`);
+  if (member.github) lines.push(`X-SOCIALPROFILE;type=github:${member.github}`);
+  lines.push("ADR;TYPE=WORK:;;Maharashtra;;;India");
+  lines.push(`NOTE:${member.badge} at SAS Projects & Tech Solutions. ${member.specialty}.`);
+  lines.push("END:VCARD");
+
+  const vcard = lines.join("\n");
+  const filename = `${member.name.replace(/\s+/g, "_")}_SAS_Projects.vcf`;
 
   const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -237,7 +228,7 @@ END:VCARD`;
     });
   }
 
-  showPortalToast(`Saved contact for ${founderId === 'sanket' ? 'Sanket Bhende' : 'Sakshi Patil'}!`);
+  showPortalToast(`Saved contact for ${member.name}!`);
 }
 
 // ---------------------------------------------------------

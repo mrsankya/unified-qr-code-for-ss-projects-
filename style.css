@@ -467,3 +467,317 @@ body.theme-dark ::-webkit-scrollbar-thumb {
   transform: scale(0.98);
 }
 
+/* =========================================================
+   INTERACTIVE QUOTATION BUILDER & PDF PROPOSAL STYLES
+   ========================================================= */
+body.theme-light .quote-cta-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(37, 99, 235, 0.06));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.12);
+}
+
+body.theme-light .quote-cta-card:hover {
+  border-color: rgba(16, 185, 129, 0.65);
+  box-shadow: 0 10px 25px -4px rgba(16, 185, 129, 0.22);
+}
+
+body.theme-dark .quote-cta-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(37, 99, 235, 0.12));
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 8px 28px -4px rgba(16, 185, 129, 0.18);
+}
+
+body.theme-dark .quote-cta-card:hover {
+  border-color: rgba(16, 185, 129, 0.75);
+  box-shadow: 0 12px 32px -4px rgba(16, 185, 129, 0.28);
+}
+
+/* Tier & Option Cards */
+.quote-tier-card {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.theme-light .quote-tier-card {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+
+body.theme-light .quote-tier-card:hover {
+  border-color: #94a3b8;
+  background: #ffffff;
+}
+
+body.theme-dark .quote-tier-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .quote-tier-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.quote-tier-card.selected {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5), 0 10px 25px -6px rgba(16, 185, 129, 0.25) !important;
+}
+
+body.theme-light .quote-tier-card.selected {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, #ffffff 100%);
+}
+
+body.theme-dark .quote-tier-card.selected {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%);
+}
+
+/* Selectable Add-on & Plan Rows */
+.quote-option-card {
+  border-radius: 0.875rem;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+body.theme-light .quote-option-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+body.theme-light .quote-option-card:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+body.theme-dark .quote-option-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body.theme-dark .quote-option-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.quote-option-card.selected {
+  border-color: #10b981 !important;
+}
+
+body.theme-light .quote-option-card.selected {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+body.theme-dark .quote-option-card.selected {
+  background: rgba(16, 185, 129, 0.13);
+}
+
+/* Section Panels & Inputs */
+body.theme-light .quote-panel {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+body.theme-dark .quote-panel {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.theme-light .quote-input {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+body.theme-light .quote-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+body.theme-dark .quote-input {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+body.theme-dark .quote-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+body.theme-light .quote-footer-bar {
+  background: #ffffff;
+}
+
+body.theme-dark .quote-footer-bar {
+  background: #0d1018;
+}
+
+/* Categorized Checkbox Service Builder */
+.quote-category-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+body.theme-light .quote-category-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+body.theme-dark .quote-category-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quote-category-header {
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+body.theme-light .quote-category-header {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body.theme-dark .quote-category-header {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quote-check-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+  user-select: none;
+}
+
+body.theme-light .quote-check-row {
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+body.theme-light .quote-check-row:hover {
+  background: #f8fafc;
+}
+
+body.theme-light .quote-check-row.checked {
+  background: rgba(16, 185, 129, 0.06);
+}
+
+body.theme-dark .quote-check-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+body.theme-dark .quote-check-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.theme-dark .quote-check-row.checked {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.quote-check-row:last-child {
+  border-bottom: none;
+}
+
+.quote-checkbox-box {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  transition: all 0.16s ease;
+}
+
+body.theme-light .quote-checkbox-box {
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+}
+
+body.theme-dark .quote-checkbox-box {
+  border: 1.5px solid #475569;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.quote-checkbox-box.checked {
+  border-color: #10b981 !important;
+  background: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+}
+
+/* Quantity Stepper for Additional Webpages */
+.quote-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+body.theme-light .quote-qty-stepper {
+  background: #ffffff;
+}
+
+body.theme-dark .quote-qty-stepper {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.quote-qty-btn {
+  width: 1.65rem;
+  height: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.theme-light .quote-qty-btn {
+  color: #0f172a;
+}
+
+body.theme-light .quote-qty-btn:hover {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+body.theme-dark .quote-qty-btn {
+  color: #f8fafc;
+}
+
+body.theme-dark .quote-qty-btn:hover {
+  background: rgba(16, 185, 129, 0.25);
+  color: #34d399;
+}
+
+.quote-qty-val {
+  min-width: 1.8rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
